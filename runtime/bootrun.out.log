@@ -1,0 +1,89 @@
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :resolveMainClassName
+
+> Task :bootRun
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+08:02:03 [INFO] c.e.e.EmployeeManagementApplication - Starting EmployeeManagementApplication using Java 17.0.12 with PID 27224 (C:\Users\LEGION\Documents\Study_materials\Rikkei\II_2025_2026\IT211-Java_Web_Service-K24\ss13\mini-project\build\classes\java\main started by LEGION in C:\Users\LEGION\Documents\Study_materials\Rikkei\II_2025_2026\IT211-Java_Web_Service-K24\ss13\mini-project)
+08:02:03 [INFO] c.e.e.EmployeeManagementApplication - No active profile set, falling back to 1 default profile: "default"
+08:02:04 [INFO] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+08:02:04 [INFO] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 41 ms. Found 1 JPA repository interface.
+08:02:04 [INFO] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+08:02:05 [INFO] o.a.catalina.core.StandardService - Starting service [Tomcat]
+08:02:05 [INFO] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.41]
+08:02:05 [INFO] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+08:02:05 [INFO] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1365 ms
+08:02:05 [INFO] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+08:02:05 [INFO] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.15.Final
+08:02:05 [INFO] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+08:02:05 [INFO] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+08:02:05 [INFO] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+08:02:06 [INFO] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:employeedb user=SA
+08:02:06 [INFO] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+08:02:06 [WARN] org.hibernate.orm.deprecation - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+08:02:06 [INFO] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+08:02:07 [INFO] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+08:02:08 [INFO] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+08:02:08 [WARN] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+08:02:09 [INFO] o.s.b.a.h.H2ConsoleAutoConfiguration - H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:employeedb'
+08:02:09 [INFO] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+08:02:09 [INFO] c.e.e.EmployeeManagementApplication - Started EmployeeManagementApplication in 6.493 seconds (process running for 6.881)
+08:02:31 [INFO] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+08:02:31 [INFO] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+08:02:31 [INFO] o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+08:02:31 [INFO] c.e.e.aspect.LoggingAspect - Calling controller method: EmployeeController.getAllEmployees()
+08:02:31 [INFO] c.e.e.controller.EmployeeController - GET /api/employees called
+08:02:31 [INFO] c.e.e.aspect.LoggingAspect - Service returned: [Employee{id=1, fullName='Nguyen Van A', department='Engineering', salary=1.5E7}, Employee{id=2, fullName='Tran Thi B', department='Human Resources', salary=1.2E7}, Employee{id=3, fullName='Le Van C', department='Finance', salary=1.8E7}]
+08:02:31 [INFO] c.e.e.aspect.LoggingAspect - Method EmployeeController.getAllEmployees() executed in 340 ms
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Calling controller method: EmployeeController.getAllEmployees()
+08:02:57 [INFO] c.e.e.controller.EmployeeController - GET /api/employees called
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Service returned: [Employee{id=1, fullName='Nguyen Van A', department='Engineering', salary=1.5E7}, Employee{id=2, fullName='Tran Thi B', department='Human Resources', salary=1.2E7}, Employee{id=3, fullName='Le Van C', department='Finance', salary=1.8E7}]
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Method EmployeeController.getAllEmployees() executed in 6 ms
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Calling controller method: EmployeeController.getEmployeeById(..)
+08:02:57 [INFO] c.e.e.controller.EmployeeController - GET /api/employees/1 called
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Service returned: Employee{id=1, fullName='Nguyen Van A', department='Engineering', salary=1.5E7}
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Method EmployeeController.getEmployeeById(..) executed in 14 ms
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Calling controller method: EmployeeController.getEmployeeById(..)
+08:02:57 [INFO] c.e.e.controller.EmployeeController - GET /api/employees/999 called
+08:02:57 [WARN] c.e.e.service.EmployeeService - Employee not found with id: 999
+08:02:57 [WARN] c.e.e.controller.EmployeeController - Employee not found with id: 999
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Method EmployeeController.getEmployeeById(..) executed in 4 ms
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Calling controller method: EmployeeController.addEmployee(..)
+08:02:57 [INFO] c.e.e.controller.EmployeeController - POST /api/employees called
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Service returned: Employee{id=4, fullName='Pham Thi D', department='Marketing', salary=1.7E7}
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Method EmployeeController.addEmployee(..) executed in 86 ms
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Calling controller method: EmployeeController.updateEmployee(..)
+08:02:57 [INFO] c.e.e.controller.EmployeeController - PUT /api/employees/4 called
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Service returned: Employee{id=4, fullName='Pham Thi D Updated', department='Product', salary=2.0E7}
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Method EmployeeController.updateEmployee(..) executed in 27 ms
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Calling controller method: EmployeeController.updateEmployee(..)
+08:02:57 [INFO] c.e.e.controller.EmployeeController - PUT /api/employees/999 called
+08:02:57 [WARN] c.e.e.service.EmployeeService - Employee not found with id: 999
+08:02:57 [WARN] c.e.e.controller.EmployeeController - Employee not found with id: 999
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Method EmployeeController.updateEmployee(..) executed in 4 ms
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Calling controller method: EmployeeController.deleteEmployee(..)
+08:02:57 [INFO] c.e.e.controller.EmployeeController - DELETE /api/employees/4 called
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Service returned: null
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Method EmployeeController.deleteEmployee(..) executed in 1 ms
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Calling controller method: EmployeeController.deleteEmployee(..)
+08:02:57 [INFO] c.e.e.controller.EmployeeController - DELETE /api/employees/999 called
+08:02:57 [WARN] c.e.e.service.EmployeeService - Employee not found with id: 999
+08:02:57 [WARN] c.e.e.controller.EmployeeController - Employee not found with id: 999
+08:02:57 [INFO] c.e.e.aspect.LoggingAspect - Method EmployeeController.deleteEmployee(..) executed in 3 ms

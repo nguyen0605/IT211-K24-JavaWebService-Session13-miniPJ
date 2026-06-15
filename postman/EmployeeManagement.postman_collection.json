@@ -1,0 +1,220 @@
+{
+  "info": {
+    "_postman_id": "6f86829f-a951-4a14-9d29-employee-management",
+    "name": "Employee Management Mini Project",
+    "description": "Postman collection for Employee Management RESTful API. Covers GET, POST, PUT, DELETE, success and not-found cases.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "existingEmployeeId",
+      "value": "1"
+    },
+    {
+      "key": "missingEmployeeId",
+      "value": "999"
+    },
+    {
+      "key": "createdEmployeeId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET all employees",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/employees",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "employees"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. GET employee by id - success (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/employees/{{existingEmployeeId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "employees",
+            "{{existingEmployeeId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. GET employee by id - not found (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/employees/{{missingEmployeeId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "employees",
+            "{{missingEmployeeId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. POST create employee (201)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 201', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "const responseJson = pm.response.json();",
+              "pm.collectionVariables.set('createdEmployeeId', responseJson.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Pham Thi D\",\n  \"department\": \"Marketing\",\n  \"salary\": 17000000\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/employees",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "employees"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. PUT update employee (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Pham Thi D Updated\",\n  \"department\": \"Product\",\n  \"salary\": 20000000\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/employees/{{createdEmployeeId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "employees",
+            "{{createdEmployeeId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6. PUT employee not found (404)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Ghost Employee\",\n  \"department\": \"Unknown\",\n  \"salary\": 1000000\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/employees/{{missingEmployeeId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "employees",
+            "{{missingEmployeeId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "7. DELETE employee success (204)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/employees/{{createdEmployeeId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "employees",
+            "{{createdEmployeeId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "8. DELETE employee not found (404)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/employees/{{missingEmployeeId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "employees",
+            "{{missingEmployeeId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
